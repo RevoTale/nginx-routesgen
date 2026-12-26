@@ -1,0 +1,17 @@
+version: 1
+http:
+  redirect_to_https: true
+fallback:
+  status: 404
+routes:
+  - id: home
+    host: apex
+    locations:
+      - match_type: prefix
+        match: /
+        upstream: "web:8080"
+  - id: www
+    host: www
+    redirect:
+      to_host: apex
+      status: 301
